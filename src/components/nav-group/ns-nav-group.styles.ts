@@ -33,14 +33,21 @@ export const styles = css`
     같은 세 선언이 텍스트를 직접 감싸는 요소에 있다는 점에서, 그 요소가
     div.heading 이냐 span.text 이냐만 마크업에 따라 다를 뿐이다.
   */
+  /*
+    제목은 항목보다 한 단계 작고(xs) 옅다(fg-muted). 0.7.0 까지는 sm · fg-subtle 이었는데
+    항목도 sm 이고, brand.css 의 fg-subtle(#533C32)은 fg-muted 보다 진해서 항목 글자
+    (fg-body #3B2411)와 거의 같은 색이 됐다 — 제목이 또 하나의 메뉴로 읽혔다. 크기와 색이
+    둘 다 달라야 "이건 누를 것이 아니라 묶음의 이름" 이라는 것이 보인다. fg-muted 는
+    brand.css 기준 두 모드 모두 4.5:1 을 넘는다.
+  */
   .heading {
     display: block;
     padding: var(--ns-space-4) var(--ns-space-4) var(--ns-space-2);
-    font-size: var(--ns-font-size-sm);
-    line-height: var(--ns-line-height-sm);
+    font-size: var(--ns-font-size-xs);
+    line-height: var(--ns-line-height-xs);
     font-weight: var(--ns-weight-semibold);
     letter-spacing: 0.05em;
-    color: var(--ns-color-fg-subtle);
+    color: var(--ns-color-fg-muted);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
