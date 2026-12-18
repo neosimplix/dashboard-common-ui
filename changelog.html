@@ -118,7 +118,8 @@
   -->
   <ns-sidebar default-open data-ns-open id="changelog-nav">
     <ns-nav-group collapsible heading="0.7.x">
-      <ns-nav-item href="#v0-7-0" label="v0.7.0" active></ns-nav-item>
+      <ns-nav-item href="#v0-7-1" label="v0.7.1" active></ns-nav-item>
+      <ns-nav-item href="#v0-7-0" label="v0.7.0"></ns-nav-item>
     </ns-nav-group>
     <ns-nav-group collapsible heading="0.6.x">
       <ns-nav-item href="#v0-6-2" label="v0.6.2"></ns-nav-item>
@@ -163,6 +164,26 @@
     <strong><code>v0.4.0</code> 이하는 여기에 없다.</strong> 이 기록은 <code>README.md</code> 의
     릴리스 표와 같은 범위이고, 그 표는 <code>v0.5.0</code> 부터 담는다. 지운 절이 다루던
     태그는 git 에서 여전히 설치할 수 있다 — 문서에서만 뺐다.
+  </p>
+
+  <h2 id="v0-7-1">v0.7.1</h2>
+  <p class="dist"><code>dist/</code> 변경 · <strong>breaking 없음</strong></p>
+  <p>
+    <strong>겉모양 둘. 이름·토큰은 그대로다.</strong>
+  </p>
+  <h3>Safari 에서 <code>.ns-select</code> 가 얇던 것</h3>
+  <p>
+    높이 규칙은 원래 <code>.ns-input</code> 과 같았다(<code>--ns-control-height-md</code>). 그런데 Safari 는 기본 모양의
+    <code>select</code> 를 네이티브 팝업 버튼으로 그리며 <code>min-height</code>·<code>padding</code> 을 무시해, 같은 줄의
+    입력·버튼은 40px 인데 셀렉트만 22px 로 나왔다. <code>appearance: none</code> 으로 네이티브 그리기를 끄고 화살표는
+    <code>--ns-color-fg-muted</code> 그라디언트로 그린다 — 다크 모드에서도 색이 따라간다. 목록 열기·키보드·모바일 휠은
+    그대로 브라우저가 한다. <code>[multiple]</code>·<code>[size]</code> 목록 상자는 건드리지 않는다. Chrome 은 원래 40px 이라 화살표 모양만 바뀐다.
+  </p>
+  <h3><code>ns-nav-group</code> 제목이 메뉴처럼 읽히던 것</h3>
+  <p>
+    제목이 항목과 같은 <code>--ns-font-size-sm</code> 이고, 색 <code>--ns-color-fg-subtle</code> 은 <code>brand.css</code> 에서
+    <code>#533C32</code> 라 항목 글자(<code>fg-body</code> <code>#3B2411</code>)와 거의 같았다. 제목을
+    <code>--ns-font-size-xs</code> · <code>--ns-color-fg-muted</code> 로 바꿔 한 단계 작고 옅게 했다. 하위 그룹 제목도 함께 작아진다.
   </p>
 
   <h2 id="v0-7-0">v0.7.0</h2>
