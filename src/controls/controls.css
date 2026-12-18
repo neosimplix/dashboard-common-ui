@@ -248,6 +248,33 @@
     min-height: var(--ns-control-height-md);
   }
 
+  /*
+    Safari(macOS)는 기본 모양의 <select> 를 네이티브 팝업 버튼으로 그리고 min-height·
+    padding 을 무시한다. 그래서 같은 줄에 놓인 .ns-input · .ns-button 은 2.5rem 인데
+    셀렉트만 1.4rem 남짓으로 얇게 나왔다. appearance: none 으로 네이티브 그리기를 끄면
+    위 높이·패딩이 그대로 적용된다 — 목록을 여는 것·키보드·모바일 휠은 그대로 브라우저가
+    한다(꺼지는 것은 겉모양뿐이다).
+
+    모양을 끄면 화살표도 사라지므로 직접 그린다. 이미지(data URI)가 아니라 그라디언트
+    두 장으로 그리는 이유는 색을 토큰으로 받기 위해서다 — data URI 안에는 var() 도
+    currentColor 도 닿지 않아 다크 모드에서 색이 고정된다. 두 삼각형이 맞붙어 아래를
+    향한 꺾쇠가 된다.
+
+    [multiple]·[size] 는 목록 상자라 화살표가 없어야 하고 Safari 도 높이를 지킨다.
+  */
+  .ns-select:not([multiple], [size]) {
+    appearance: none;
+    padding-right: calc(var(--ns-space-3) * 2 + 10px);
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--ns-color-fg-muted) 50%),
+      linear-gradient(135deg, var(--ns-color-fg-muted) 50%, transparent 50%);
+    background-position:
+      calc(100% - var(--ns-space-3) - 5px) 50%,
+      calc(100% - var(--ns-space-3)) 50%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+  }
+
   .ns-textarea {
     /* 가로로 늘리면 표·대화상자 폭이 깨진다. 세로만 허용한다. */
     resize: vertical;
